@@ -43,14 +43,14 @@ nothing passes through the developer.
 
 | What you do | Service | What is sent |
 | --- | --- | --- |
-| Get the weather for a test | SMHI (Swedish Meteorological and Hydrological Institute) | The place's position, rounded to about 1 km |
-| Open the map of a place | OpenStreetMap, and Esri for the satellite view | Which map squares to show, which reveals the area you look at |
-| Look up an address, or search for a place | Google's geocoder on your phone, else OpenStreetMap's Nominatim | The position (Nominatim: rounded to about 10 m) or the text you searched for |
+| Get the weather for a test | MET Norway (the Norwegian Meteorological Institute, api.met.no) | The place's position, rounded to about 1 km |
+| Open the map of a place | OpenStreetMap, and Esri (ArcGIS) for the satellite view | Which map squares to show, which reveals the area you look at |
+| Look up an address, or search for a place | Google's geocoder on your phone, else Esri (ArcGIS) | The position (Esri: rounded to about 10 m) or the text you searched for |
 | Tap a link (a maker's product page or reticle drawing, a product search) | Your web browser | What the link opens |
 
 Each service sees your device's IP address, as any web request does, and handles it under its own
-privacy policy. The app identifies itself to OpenStreetMap as "RangeBook" with its version number
-and nothing about you.
+privacy policy. The app identifies itself to OpenStreetMap and MET Norway as "RangeBook" with its
+version number and the app's contact address, and nothing about you.
 
 ## 5. Text recognition (Google ML Kit)
 
@@ -148,14 +148,14 @@ går via utvecklaren.
 
 | Det du gör | Tjänst | Det som skickas |
 | --- | --- | --- |
-| Hämtar väder till ett test | SMHI | Platsens position, avrundad till ungefär 1 km |
-| Öppnar kartan för en plats | OpenStreetMap, och Esri för satellitbilden | Vilka kartrutor som ska visas, vilket avslöjar området du tittar på |
-| Slår upp en adress eller söker efter en plats | Telefonens geokodare från Google, annars OpenStreetMaps Nominatim | Positionen (Nominatim: avrundad till ungefär 10 m) eller texten du sökte på |
+| Hämtar väder till ett test | MET Norway (Meteorologisk institutt, api.met.no) | Platsens position, avrundad till ungefär 1 km |
+| Öppnar kartan för en plats | OpenStreetMap, och Esri (ArcGIS) för satellitbilden | Vilka kartrutor som ska visas, vilket avslöjar området du tittar på |
+| Slår upp en adress eller söker efter en plats | Telefonens geokodare från Google, annars Esri (ArcGIS) | Positionen (Esri: avrundad till ungefär 10 m) eller texten du sökte på |
 | Trycker på en länk (tillverkarens sida eller riktmedelsritning, en produktsökning) | Din webbläsare | Det länken öppnar |
 
 Varje tjänst ser telefonens IP-adress, som vid alla anrop på nätet, och hanterar den enligt sin
-egen integritetspolicy. Mot OpenStreetMap presenterar sig appen som "RangeBook" med sitt
-versionsnummer och inget om dig.
+egen integritetspolicy. Mot OpenStreetMap och MET Norway presenterar sig appen som "RangeBook" med
+sitt versionsnummer och appens kontaktadress, och inget om dig.
 
 ## 5. Textigenkänning (Google ML Kit)
 
