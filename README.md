@@ -43,7 +43,7 @@ nothing passes through the developer.
 
 | What you do | Service | What is sent |
 | --- | --- | --- |
-| Get the weather for a test | MET Norway (the Norwegian Meteorological Institute, api.met.no) | The place's position, rounded to about 1 km |
+| Get the weather for a test, or give a place a position (for its height above the sea) | MET Norway (the Norwegian Meteorological Institute, api.met.no) | The position, rounded to about 1 km |
 | Open the map of a place | OpenStreetMap, and Esri (ArcGIS) for the satellite view | Which map squares to show, which reveals the area you look at |
 | Look up an address, or search for a place | Google's geocoder on your phone, else Esri (ArcGIS) | The position (Esri: rounded to about 10 m) or the text you searched for |
 | Tap a link (a maker's product page or reticle drawing, a product search) | Your web browser | What the link opens |
@@ -148,7 +148,7 @@ går via utvecklaren.
 
 | Det du gör | Tjänst | Det som skickas |
 | --- | --- | --- |
-| Hämtar väder till ett test | MET Norway (Meteorologisk institutt, api.met.no) | Platsens position, avrundad till ungefär 1 km |
+| Hämtar väder till ett test, eller ger en plats en position (för höjden över havet) | MET Norway (Meteorologisk institutt, api.met.no) | Positionen, avrundad till ungefär 1 km |
 | Öppnar kartan för en plats | OpenStreetMap, och Esri (ArcGIS) för satellitbilden | Vilka kartrutor som ska visas, vilket avslöjar området du tittar på |
 | Slår upp en adress eller söker efter en plats | Telefonens geokodare från Google, annars Esri (ArcGIS) | Positionen (Esri: avrundad till ungefär 10 m) eller texten du sökte på |
 | Trycker på en länk (tillverkarens sida eller riktmedelsritning, en produktsökning) | Din webbläsare | Det länken öppnar |
