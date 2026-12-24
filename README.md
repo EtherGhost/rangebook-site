@@ -40,6 +40,7 @@ In the app's own private storage, and nowhere else:
 - Photos of targets you take or pick. A photo of a chronograph display or an ammunition box is only
   read, and the app's copy is then deleted.
 - Generated PDF reports and your settings.
+- Map squares you have looked at, for up to 60 days, so they need not be fetched again.
 
 ## 4. When the app uses the network
 
@@ -78,12 +79,14 @@ RangeBook removes the part of ML Kit that uploads them, so they are discarded on
 
 ## 6. Camera and location
 
-- **Camera** (`CAMERA`): asked for the first time you photograph a target or a chronograph or scan a
-  box. Photos of targets are saved in the app's private storage. In Settings you can choose your phone's own
+- **Camera** (`CAMERA`): asked for the first time you photograph a target or a chronograph, scan a
+  box or aim the phone for a direction of fire (nothing is photographed then). Photos of targets are saved in the app's private storage. In Settings you can choose your phone's own
   camera app instead.
 - **Location** (`ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`): asked for only when you press
-  "Get my position" on a place. The position is saved with that place and used for its weather
-  and map, as in section 4. The app never tracks your location in the background.
+  "Get my position" on a place, or get the weather where no place with coordinates is chosen. For a place
+  the position is saved with it and used for its weather and map, as in section 4; for the weather alone it
+  is not saved. Once allowed, the phone's last known position is also used, on the phone only, to correct
+  the compass when you aim for a direction of fire. The app never tracks your location in the background.
 
 ## 7. When data leaves your device because you send it
 
@@ -170,6 +173,7 @@ I appens eget privata utrymme, och ingen annanstans:
 - Foton av tavlor som du tar eller väljer. Ett foto av kronografens display eller en ammunitionsask
   läses bara av, och sedan raderas appens kopia.
 - PDF-rapporter du skapar och dina inställningar.
+- Kartrutor du har tittat på, i upp till 60 dagar, så att de inte behöver hämtas igen.
 
 ## 4. När appen använder nätet
 
@@ -208,12 +212,14 @@ RangeBook tar bort den del av ML Kit som laddar upp statistiken, så den kastas 
 
 ## 6. Kamera och plats
 
-- **Kamera** (`CAMERA`): frågas första gången du fotar en tavla eller en kronograf eller läser av en
-  ask. Foton av tavlor sparas i appens privata utrymme. I Inställningar kan du välja telefonens egen
+- **Kamera** (`CAMERA`): frågas första gången du fotar en tavla eller en kronograf, läser av en
+  ask eller siktar in en skjutriktning med telefonen (då tas inget foto). Foton av tavlor sparas i appens privata utrymme. I Inställningar kan du välja telefonens egen
   kameraapp i stället.
 - **Plats** (`ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`): frågas bara när du trycker på
-  "Hämta min position" för en plats. Positionen sparas med platsen och används för väder och karta, som
-  i avsnitt 4. Appen följer aldrig din position i bakgrunden.
+  "Hämta min position" för en plats, eller hämtar väder utan en vald plats med koordinater. För en plats
+  sparas positionen med den och används för väder och karta, som i avsnitt 4. För bara vädret sparas den
+  inte. Har du sagt ja används också telefonens senast kända position, bara på telefonen, för att rätta
+  kompassen när du siktar in en skjutriktning. Appen följer aldrig din position i bakgrunden.
 
 ## 7. När uppgifter lämnar telefonen för att du skickar dem
 
