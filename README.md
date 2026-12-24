@@ -1,11 +1,12 @@
 # RangeBook — Privacy Policy
 
-_Last updated 23 December 2026. Applies to RangeBook (`se.cloudsite.rangebook`) on Android._
+_Last updated 24 December 2026. Applies to RangeBook (`se.cloudsite.rangebook`) on Android._
 
 **Short version:** The developer collects nothing. RangeBook has no accounts, no advertising, no
 analytics and no crash reporting of its own, and no server. Your tests, photos, registers and reports
 stay on your device. When you ask for the weather, a map or a place name, the app asks a public
-service directly, sending only the position or search text needed. Finding the holes in a target and
+service directly, sending only the position or search text needed. At start it asks Google Play
+whether there is a newer version. Finding the holes in a target and
 reading ammunition boxes and chronograph displays happen entirely on your device. If you buy the
 report, Google Play handles the payment.
 
@@ -36,13 +37,14 @@ In the app's own private storage, and nowhere else:
 - Your registers: weapons, sights, suppressors, ammunition and places, including a place's
   coordinates and direction of fire if you give them.
 - If you load your own ammunition: your recipes, loaded batches and case lots.
-- Photos of targets and chronograph displays you take or pick.
+- Photos of targets you take or pick. A photo of a chronograph display or an ammunition box is only
+  read, and the app's copy is then deleted.
 - Generated PDF reports and your settings.
 
 ## 4. When the app uses the network
 
-Only for these, each started by something you do in the app. The app talks to the service directly;
-nothing passes through the developer.
+Only for the services in the table, each started by something you do in the app, and for Google Play
+as described below it. The app talks to the service directly; nothing passes through the developer.
 
 | What you do | Service | What is sent |
 | --- | --- | --- |
@@ -54,6 +56,13 @@ nothing passes through the developer.
 Each service sees your device's IP address, as any web request does, and handles it under its own
 privacy policy. The app identifies itself to OpenStreetMap and MET Norway as "RangeBook" with its
 version number and the app's contact address, and nothing about you.
+
+**Google Play:** by itself, at start and now and then on the start page, the app asks the Google Play
+app on your phone whether there is a newer version, and at start whether you have bought the report
+(section 8). For the version question Google uses device metadata, the app's version and which of its
+modules are installed; it is encrypted, not passed on to others and deleted after a fixed time,
+[according to Google](https://developer.android.com/guide/playcore/in-app-updates). The developer
+receives none of it. Without Google Play on the phone, nothing is sent.
 
 ## 5. Hole finding and text recognition
 
@@ -70,7 +79,7 @@ RangeBook removes the part of ML Kit that uploads them, so they are discarded on
 ## 6. Camera and location
 
 - **Camera** (`CAMERA`): asked for the first time you photograph a target or a chronograph or scan a
-  box. Photos are saved in the app's private storage. In Settings you can choose your phone's own
+  box. Photos of targets are saved in the app's private storage. In Settings you can choose your phone's own
   camera app instead.
 - **Location** (`ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`): asked for only when you press
   "Get my position" on a place. The position is saved with that place and used for its weather
@@ -80,9 +89,9 @@ RangeBook removes the part of ML Kit that uploads them, so they are discarded on
 
 - **Share or save a PDF report**: you pick the app or folder it goes to.
 - **Backup**: writes one file with all your data to a place you choose, and restores from it.
-- **Training data**: exports photos of your marked targets and chronograph displays, with the
-  markings, distance, calibre, chronograph model and the figures read, as a file to a place you
-  choose, for improving hole finding and reading. It holds no names of shooters, places or weapons. It goes nowhere unless you send it on.
+
+Versions up to 0.8.0 could also export training data (photos of marked targets and chronograph
+displays) to a file you chose to make. That is gone from version 0.9.0.
 
 Once you have sent a file elsewhere, that recipient's terms apply to it.
 
@@ -125,12 +134,13 @@ rangebookapp@gmail.com
 
 # RangeBook — Integritetspolicy
 
-_Senast uppdaterad 23 december 2026. Gäller RangeBook (`se.cloudsite.rangebook`) för Android._
+_Senast uppdaterad 24 december 2026. Gäller RangeBook (`se.cloudsite.rangebook`) för Android._
 
 **Kort sagt:** Utvecklaren samlar inte in någonting. RangeBook har inga konton, ingen reklam, ingen
 egen analys eller kraschrapportering och ingen server. Dina tester, foton, register och rapporter
 stannar på din telefon. När du ber om väder, en karta eller ett ortnamn frågar appen en öppen
-tjänst direkt och skickar bara den position eller söktext som behövs. Att hitta hålen i en tavla och
+tjänst direkt och skickar bara den position eller söktext som behövs. Vid start frågar den Google Play
+om det finns en nyare version. Att hitta hålen i en tavla och
 läsa av ammunitionsaskar och kronografens display sker helt på telefonen. Köper du rapporten sköter
 Google Play betalningen.
 
@@ -157,13 +167,14 @@ I appens eget privata utrymme, och ingen annanstans:
 - Dina register: vapen, riktmedel, ljuddämpare, ammunition och platser, med platsens koordinater
   och skjutriktning om du anger dem.
 - Om du laddar själv: dina recept, laddade serier och hylspartier.
-- Foton av tavlor och kronografens display som du tar eller väljer.
+- Foton av tavlor som du tar eller väljer. Ett foto av kronografens display eller en ammunitionsask
+  läses bara av, och sedan raderas appens kopia.
 - PDF-rapporter du skapar och dina inställningar.
 
 ## 4. När appen använder nätet
 
-Bara till följande, och alltid för att du gör något i appen. Appen frågar tjänsten direkt; inget
-går via utvecklaren.
+Bara till tjänsterna i tabellen, och då för att du gör något i appen, och till Google Play enligt
+nedan. Appen frågar tjänsten direkt; inget går via utvecklaren.
 
 | Det du gör | Tjänst | Det som skickas |
 | --- | --- | --- |
@@ -175,6 +186,13 @@ går via utvecklaren.
 Varje tjänst ser telefonens IP-adress, som vid alla anrop på nätet, och hanterar den enligt sin
 egen integritetspolicy. Mot OpenStreetMap och MET Norway presenterar sig appen som "RangeBook" med
 sitt versionsnummer och appens kontaktadress, och inget om dig.
+
+**Google Play:** av sig själv, vid start och ibland på startsidan, frågar appen Google Play-appen på
+telefonen om det finns en nyare version, och vid start om du har köpt rapporten (avsnitt 8). För
+frågan om ny version använder Google uppgifter om enheten, appens version och vilka av dess moduler
+som är installerade. De krypteras, lämnas inte vidare och raderas efter en bestämd tid,
+[enligt Google](https://developer.android.com/guide/playcore/in-app-updates). Utvecklaren får inget
+av det. Finns inte Google Play på telefonen skickas ingenting.
 
 ## 5. Hålhittning och textigenkänning
 
@@ -191,7 +209,7 @@ RangeBook tar bort den del av ML Kit som laddar upp statistiken, så den kastas 
 ## 6. Kamera och plats
 
 - **Kamera** (`CAMERA`): frågas första gången du fotar en tavla eller en kronograf eller läser av en
-  ask. Foton sparas i appens privata utrymme. I Inställningar kan du välja telefonens egen
+  ask. Foton av tavlor sparas i appens privata utrymme. I Inställningar kan du välja telefonens egen
   kameraapp i stället.
 - **Plats** (`ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`): frågas bara när du trycker på
   "Hämta min position" för en plats. Positionen sparas med platsen och används för väder och karta, som
@@ -202,10 +220,9 @@ RangeBook tar bort den del av ML Kit som laddar upp statistiken, så den kastas 
 - **Dela eller spara en PDF-rapport**: du väljer appen eller mappen den går till.
 - **Säkerhetskopia**: skriver en fil med alla dina uppgifter till en plats du väljer, och läser
   tillbaka från den.
-- **Träningsdata**: exporterar foton av dina markerade tavlor och kronografens display, med
-  markeringarna, avstånd, kaliber, kronografmodell och de avlästa värdena, som en fil till en plats
-  du väljer, för att förbättra hålhittningen och avläsningen. Den innehåller inga namn på skyttar,
-  platser eller vapen. Den går ingenstans om du inte skickar den vidare.
+
+Versioner till och med 0.8.0 kunde också exportera träningsdata (foton av markerade tavlor och
+kronografens display) till en fil som du själv valde att skapa. Det är borta från version 0.9.0.
 
 När du har skickat en fil vidare gäller mottagarens villkor för den.
 
