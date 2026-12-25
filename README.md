@@ -1,6 +1,6 @@
 # RangeBook — Privacy Policy
 
-_Last updated 24 December 2026. Applies to RangeBook (`se.cloudsite.rangebook`) on Android._
+_Last updated 25 December 2026. Applies to RangeBook (`se.cloudsite.rangebook`) on Android._
 
 **Short version:** The developer collects nothing. RangeBook has no accounts, no advertising, no
 analytics and no crash reporting of its own, and no server. Your tests, photos, registers and reports
@@ -51,7 +51,7 @@ as described below it. The app talks to the service directly; nothing passes thr
 | --- | --- | --- |
 | Get the weather for a test, or give a place a position (for its height above the sea) | MET Norway (the Norwegian Meteorological Institute, api.met.no) | The position, rounded to about 1 km |
 | Open the map of a place | OpenStreetMap, and Esri (ArcGIS) for the satellite view | Which map squares to show, which reveals the area you look at |
-| Look up an address, or search for a place | Google's geocoder on your phone, else Esri (ArcGIS) | The position (Esri: rounded to about 10 m) or the text you searched for |
+| Look up an address, search for a place, or move the point on a place's map (its address and height above the sea are then looked up) | Google's geocoder on your phone, else Esri (ArcGIS) | The position (Esri: rounded to about 10 m) or the text you searched for |
 | Tap a link (a maker's product page or reticle drawing, a product search) | Your web browser | What the link opens |
 
 Each service sees your device's IP address, as any web request does, and handles it under its own
@@ -83,7 +83,9 @@ RangeBook removes the part of ML Kit that uploads them, so they are discarded on
   box or aim the phone for a direction of fire (nothing is photographed then). Photos of targets are saved in the app's private storage. In Settings you can choose your phone's own
   camera app instead.
 - **Location** (`ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`): asked for only when you press
-  "Get my position" on a place, or get the weather where no place with coordinates is chosen. For a place
+  "Get my position" on a place, get the weather for a test where no place with coordinates is chosen, or
+  get the weather on the ballistics page. That page asks where the phone is, since the weather is wanted
+  here and now; without a position it uses the place of the latest test with the weapon. For a place
   the position is saved with it and used for its weather and map, as in section 4; for the weather alone it
   is not saved. Once allowed, the phone's last known position is also used, on the phone only, to correct
   the compass when you aim for a direction of fire. The app never tracks your location in the background.
@@ -137,7 +139,7 @@ rangebookapp@gmail.com
 
 # RangeBook — Integritetspolicy
 
-_Senast uppdaterad 24 december 2026. Gäller RangeBook (`se.cloudsite.rangebook`) för Android._
+_Senast uppdaterad 25 december 2026. Gäller RangeBook (`se.cloudsite.rangebook`) för Android._
 
 **Kort sagt:** Utvecklaren samlar inte in någonting. RangeBook har inga konton, ingen reklam, ingen
 egen analys eller kraschrapportering och ingen server. Dina tester, foton, register och rapporter
@@ -184,7 +186,7 @@ nedan. Appen frågar tjänsten direkt; inget går via utvecklaren.
 | --- | --- | --- |
 | Hämtar väder till ett test, eller ger en plats en position (för höjden över havet) | MET Norway (Meteorologisk institutt, api.met.no) | Positionen, avrundad till ungefär 1 km |
 | Öppnar kartan för en plats | OpenStreetMap, och Esri (ArcGIS) för satellitbilden | Vilka kartrutor som ska visas, vilket avslöjar området du tittar på |
-| Slår upp en adress eller söker efter en plats | Telefonens geokodare från Google, annars Esri (ArcGIS) | Positionen (Esri: avrundad till ungefär 10 m) eller texten du sökte på |
+| Slår upp en adress, söker efter en plats eller flyttar platsens punkt på kartan (då hämtas dess adress och höjd över havet) | Telefonens geokodare från Google, annars Esri (ArcGIS) | Positionen (Esri: avrundad till ungefär 10 m) eller texten du sökte på |
 | Trycker på en länk (tillverkarens sida eller riktmedelsritning, en produktsökning) | Din webbläsare | Det länken öppnar |
 
 Varje tjänst ser telefonens IP-adress, som vid alla anrop på nätet, och hanterar den enligt sin
@@ -216,7 +218,9 @@ RangeBook tar bort den del av ML Kit som laddar upp statistiken, så den kastas 
   ask eller siktar in en skjutriktning med telefonen (då tas inget foto). Foton av tavlor sparas i appens privata utrymme. I Inställningar kan du välja telefonens egen
   kameraapp i stället.
 - **Plats** (`ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`): frågas bara när du trycker på
-  "Hämta min position" för en plats, eller hämtar väder utan en vald plats med koordinater. För en plats
+  "Hämta min position" för en plats, hämtar väder till ett test utan en vald plats med koordinater, eller
+  hämtar väder på ballistiksidan. Den sidan frågar var telefonen är, eftersom vädret ska gälla här och nu;
+  utan position används platsen för senaste testet med vapnet. För en plats
   sparas positionen med den och används för väder och karta, som i avsnitt 4. För bara vädret sparas den
   inte. Har du sagt ja används också telefonens senast kända position, bara på telefonen, för att rätta
   kompassen när du siktar in en skjutriktning. Appen följer aldrig din position i bakgrunden.
