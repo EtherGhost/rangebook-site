@@ -1,10 +1,10 @@
 # RangeBook — Privacy Policy
 
-_Last updated 25 December 2026. Applies to RangeBook (`se.cloudsite.rangebook`) on Android._
+_Last updated 26 December 2026. Applies to RangeBook (`se.cloudsite.rangebook`) on Android._
 
 **Short version:** The developer collects nothing. RangeBook has no accounts, no advertising, no
 analytics and no crash reporting of its own, and no server. Your tests, photos, registers and reports
-stay on your device. When you ask for the weather, a map or a place name, the app asks a public
+stay on your device. When you ask for the weather, a map or a place name, the app asks an outside
 service directly, sending only the position or search text needed. At start it asks Google Play
 whether there is a newer version. Finding the holes in a target and
 reading ammunition boxes and chronograph displays happen entirely on your device. If you buy the
@@ -28,6 +28,9 @@ There is no developer server, no user account, no sign-in and no cloud sync, and
 no advertising, analytics or crash-reporting code of its own. The one exception is a purchase,
 described in section 8.
 
+If you write to rangebookapp@gmail.com, the developer receives your address and what you send. It is used only to answer
+you and to fix the problem, and is deleted when you ask.
+
 ## 3. What the app stores on your device
 
 In the app's own private storage, and nowhere else:
@@ -37,9 +40,11 @@ In the app's own private storage, and nowhere else:
 - Your registers: weapons, sights, suppressors, ammunition and places, including a place's
   coordinates and direction of fire if you give them.
 - If you load your own ammunition: your recipes, loaded batches and case lots.
-- Photos of targets you take or pick. A photo of a chronograph display or an ammunition box is only
-  read, and the app's copy is then deleted.
+- Photos of targets you take or pick. A photo of a chronograph display or an ammunition box, taken in the app or
+  shared to it from another app, is only read, and the app's copy is then deleted.
+- Whether the report is bought.
 - Generated PDF reports and your settings.
+- The key made from your backup password, encrypted by your phone (Android Keystore). The password itself is not stored.
 - Map squares you have looked at, for up to 60 days, so they need not be fetched again.
 
 ## 4. When the app uses the network
@@ -51,11 +56,11 @@ as described below it. The app talks to the service directly; nothing passes thr
 | --- | --- | --- |
 | Get the weather for a test, or give a place a position (for its height above the sea) | MET Norway (the Norwegian Meteorological Institute, api.met.no) | The position, rounded to about 1 km |
 | Open the map of a place | OpenStreetMap, and Esri (ArcGIS) for the satellite view | Which map squares to show, which reveals the area you look at |
-| Look up an address, search for a place, or move the point on a place's map (its address and height above the sea are then looked up) | Google's geocoder on your phone, else Esri (ArcGIS) | The position (Esri: rounded to about 10 m) or the text you searched for |
+| Look up an address, search for a place, get your position for a place, or move the point on its map (its address and height above the sea are then looked up) | Google's geocoder on your phone, else Esri (ArcGIS) | The position (Esri: rounded to about 10 m) or the text you searched for |
 | Tap a link (a maker's product page or reticle drawing, a product search) | Your web browser | What the link opens |
 
 Each service sees your device's IP address, as any web request does, and handles it under its own
-privacy policy. The app identifies itself to OpenStreetMap and MET Norway as "RangeBook" with its
+privacy policy. The app identifies itself to OpenStreetMap, Esri and MET Norway as "RangeBook" with its
 version number and the app's contact address, and nothing about you.
 
 **Google Play:** by itself, at start and now and then on the start page, the app asks the Google Play
@@ -77,11 +82,15 @@ anywhere. ML Kit would normally also report statistics about its own use to Goog
 [Google's ML Kit data disclosure](https://developers.google.com/ml-kit/android-data-disclosure));
 RangeBook removes the part of ML Kit that uploads them, so they are discarded on the device.
 
+Barcodes on a box and the QR code of a recovery code (section 7) are read by code built into the app, on your device.
+Nothing of them is sent anywhere.
+
 ## 6. Camera and location
 
 - **Camera** (`CAMERA`): asked for the first time you photograph a target or a chronograph, scan a
-  box or aim the phone for a direction of fire (nothing is photographed then). Photos of targets are saved in the app's private storage. In Settings you can choose your phone's own
-  camera app instead.
+  box, scan a recovery code for a backup, or aim the phone for a direction of fire (nothing is photographed then). The
+  photo of a recovery code is always taken with the app's own camera, is only read, and is then deleted. Photos of targets are saved in the app's private storage. For other photos you can choose your
+  phone's own camera app in Settings.
 - **Location** (`ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`): asked for only when you press
   "Get my position" on a place, get the weather for a test where no place with coordinates is chosen, or
   get the weather on the ballistics page. That page asks where the phone is, since the weather is wanted
@@ -93,7 +102,15 @@ RangeBook removes the part of ML Kit that uploads them, so they are discarded on
 ## 7. When data leaves your device because you send it
 
 - **Share or save a PDF report**: you pick the app or folder it goes to.
-- **Backup**: writes one file with all your data to a place you choose, and restores from it.
+- **Backup**: writes one file with your tests, photos, registers and settings to a place you choose, and restores from it. From version 0.12.0 the
+  file is encrypted with a password you choose. The developer has neither the password nor the file and cannot open it
+  for you. If you keep the file with a cloud service or on a server, whoever runs it can still see the file's name, size
+  and times. No encryption is guaranteed to be safe for ever, and a password that is easy to guess protects poorly.
+  Backups made with earlier versions are not encrypted.
+- **Recovery code**: opens, without the password, the backups saved with the password it was made from. Anyone who has
+  both the code and such a backup can read it. If you choose to print the code, or save it as a PDF, it goes to the
+  printer or place you pick. Choosing a password again, even the same one, makes a new code.
+- **Password manager**: if you use one, Android lets it fill in and save the backup password.
 
 Versions up to 0.8.0 could also export training data (photos of marked targets and chronograph
 displays) to a file you chose to make. That is gone from version 0.9.0.
@@ -106,12 +123,12 @@ The PDF report can be bought in the app. The purchase goes through Google Play: 
 payment under its own terms and privacy policy, and the app never sees your card or account
 details. The app asks Google Play which products your Google account owns, so a purchase follows
 you to a new phone. Google gives the developer the order details it gives every seller on Google
-Play, and the developer uses them only for accounting, refunds and support.
+Play, and the developer uses them only for accounting, refunds and support. They are kept as long as bookkeeping law requires.
 
 ## 9. Android backup
 
 The app opts out of Android's Auto Backup, so your data is not copied into your Google account's
-device backup. The only backup is the one you make in the app: Settings → Backup. Make one before
+device backup. Some phones may still copy app data when you transfer directly to a new phone. The backup to rely on is the one you make in the app: Settings → Backup. Make one before
 you reset or replace your phone, or uninstall the app.
 
 ## 10. Children
@@ -120,10 +137,11 @@ RangeBook is a tool for adult sport shooters. It is not directed at children.
 
 ## 11. Your rights
 
-The developer holds no copy of your data, apart from the order details of a purchase (section 8),
-so there is little for us to disclose, correct or erase.
-You hold the only copy: delete tests and register entries in the app, or uninstall the app to remove
-everything. The backup file gives you all of it in a portable form. If you are in the EU or EEA and
+The developer holds no copy of the data in the app. What the developer may have is the order details of a purchase
+(section 8), and your e-mail if you have written to us (section 2), so there is little for us to disclose, correct or erase.
+Your data is only where you have put it: delete tests and register entries in the app, or uninstall the app to remove
+everything on the phone. Backups and reports you have saved elsewhere are yours to delete there. The backup gives you your tests, photos, registers and
+settings in one file, which RangeBook can read on another phone. If you are in the EU or EEA and
 believe the developer does process data about you, contact us.
 
 ## 12. Changes to this policy
@@ -139,11 +157,11 @@ rangebookapp@gmail.com
 
 # RangeBook — Integritetspolicy
 
-_Senast uppdaterad 25 december 2026. Gäller RangeBook (`se.cloudsite.rangebook`) för Android._
+_Senast uppdaterad 26 december 2026. Gäller RangeBook (`se.cloudsite.rangebook`) för Android._
 
 **Kort sagt:** Utvecklaren samlar inte in någonting. RangeBook har inga konton, ingen reklam, ingen
 egen analys eller kraschrapportering och ingen server. Dina tester, foton, register och rapporter
-stannar på din telefon. När du ber om väder, en karta eller ett ortnamn frågar appen en öppen
+stannar på din telefon. När du ber om väder, en karta eller ett ortnamn frågar appen en extern
 tjänst direkt och skickar bara den position eller söktext som behövs. Vid start frågar den Google Play
 om det finns en nyare version. Att hitta hålen i en tavla och
 läsa av ammunitionsaskar och kronografens display sker helt på telefonen. Köper du rapporten sköter
@@ -163,6 +181,9 @@ Det finns ingen server hos utvecklaren, inga användarkonton, ingen inloggning o
 molnsynkronisering, och appen har ingen egen kod för reklam, analys eller kraschrapportering. Det enda undantaget är
 ett köp, som beskrivs i avsnitt 8.
 
+Skriver du till rangebookapp@gmail.com får utvecklaren din adress och det du skickar. Det används bara för att svara dig
+och rätta felet, och raderas när du ber om det.
+
 ## 3. Vad appen sparar på telefonen
 
 I appens eget privata utrymme, och ingen annanstans:
@@ -172,9 +193,11 @@ I appens eget privata utrymme, och ingen annanstans:
 - Dina register: vapen, riktmedel, ljuddämpare, ammunition och platser, med platsens koordinater
   och skjutriktning om du anger dem.
 - Om du laddar själv: dina recept, laddade serier och hylspartier.
-- Foton av tavlor som du tar eller väljer. Ett foto av kronografens display eller en ammunitionsask
-  läses bara av, och sedan raderas appens kopia.
+- Foton av tavlor som du tar eller väljer. Ett foto av kronografens display eller en ammunitionsask, taget i appen
+  eller delat till den från en annan app, läses bara av, och sedan raderas appens kopia.
+- Om rapporten är köpt.
 - PDF-rapporter du skapar och dina inställningar.
+- Nyckeln som görs av ditt lösenord för säkerhetskopior, krypterad av telefonen (Android Keystore). Själva lösenordet sparas inte.
 - Kartrutor du har tittat på, i upp till 60 dagar, så att de inte behöver hämtas igen.
 
 ## 4. När appen använder nätet
@@ -186,11 +209,11 @@ nedan. Appen frågar tjänsten direkt; inget går via utvecklaren.
 | --- | --- | --- |
 | Hämtar väder till ett test, eller ger en plats en position (för höjden över havet) | MET Norway (Meteorologisk institutt, api.met.no) | Positionen, avrundad till ungefär 1 km |
 | Öppnar kartan för en plats | OpenStreetMap, och Esri (ArcGIS) för satellitbilden | Vilka kartrutor som ska visas, vilket avslöjar området du tittar på |
-| Slår upp en adress, söker efter en plats eller flyttar platsens punkt på kartan (då hämtas dess adress och höjd över havet) | Telefonens geokodare från Google, annars Esri (ArcGIS) | Positionen (Esri: avrundad till ungefär 10 m) eller texten du sökte på |
+| Slår upp en adress, söker efter en plats, hämtar din position till en plats eller flyttar dess punkt på kartan (då hämtas dess adress och höjd över havet) | Telefonens geokodare från Google, annars Esri (ArcGIS) | Positionen (Esri: avrundad till ungefär 10 m) eller texten du sökte på |
 | Trycker på en länk (tillverkarens sida eller riktmedelsritning, en produktsökning) | Din webbläsare | Det länken öppnar |
 
 Varje tjänst ser telefonens IP-adress, som vid alla anrop på nätet, och hanterar den enligt sin
-egen integritetspolicy. Mot OpenStreetMap och MET Norway presenterar sig appen som "RangeBook" med
+egen integritetspolicy. Mot OpenStreetMap, Esri och MET Norway presenterar sig appen som "RangeBook" med
 sitt versionsnummer och appens kontaktadress, och inget om dig.
 
 **Google Play:** av sig själv, vid start och ibland på startsidan, frågar appen Google Play-appen på
@@ -212,11 +235,15 @@ Kit också statistik om sin egen användning till Google (se
 [Googles redovisning för ML Kit](https://developers.google.com/ml-kit/android-data-disclosure)).
 RangeBook tar bort den del av ML Kit som laddar upp statistiken, så den kastas på telefonen.
 
+Streckkoder på en ask och QR-koden på en återställningskod (avsnitt 7) läses av kod som är inbyggd i appen, på telefonen.
+Inget av dem skickas någonstans.
+
 ## 6. Kamera och plats
 
 - **Kamera** (`CAMERA`): frågas första gången du fotar en tavla eller en kronograf, läser av en
-  ask eller siktar in en skjutriktning med telefonen (då tas inget foto). Foton av tavlor sparas i appens privata utrymme. I Inställningar kan du välja telefonens egen
-  kameraapp i stället.
+  ask, skannar en återställningskod för en säkerhetskopia eller siktar in en skjutriktning med telefonen (då tas inget
+  foto). Fotot av en återställningskod tas alltid med appens egen kamera, läses bara av och raderas sedan. Foton av tavlor sparas i appens privata utrymme. För andra foton kan du välja
+  telefonens egen kameraapp i Inställningar.
 - **Plats** (`ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`): frågas bara när du trycker på
   "Hämta min position" för en plats, hämtar väder till ett test utan en vald plats med koordinater, eller
   hämtar väder på ballistiksidan. Den sidan frågar var telefonen är, eftersom vädret ska gälla här och nu;
@@ -228,8 +255,15 @@ RangeBook tar bort den del av ML Kit som laddar upp statistiken, så den kastas 
 ## 7. När uppgifter lämnar telefonen för att du skickar dem
 
 - **Dela eller spara en PDF-rapport**: du väljer appen eller mappen den går till.
-- **Säkerhetskopia**: skriver en fil med alla dina uppgifter till en plats du väljer, och läser
-  tillbaka från den.
+- **Säkerhetskopia**: skriver en fil med dina tester, foton, register och inställningar till en plats du väljer, och läser
+  tillbaka från den. Från version 0.12.0 krypteras filen med ett lösenord som du väljer. Utvecklaren har varken
+  lösenordet eller filen och kan inte öppna den åt dig. Lägger du filen i en molntjänst eller på en server kan den som
+  driver tjänsten ändå se filens namn, storlek och tider. Ingen kryptering är garanterat säker för all framtid, och ett
+  lösenord som är lätt att gissa skyddar dåligt. Säkerhetskopior från tidigare versioner är inte krypterade.
+- **Återställningskod**: öppnar, utan lösenordet, de säkerhetskopior som sparats med det lösenord den gjordes av. Den som
+  har både koden och en sådan kopia kan läsa den. Väljer du att skriva ut koden, eller spara den som PDF, går den till
+  den skrivare eller plats du väljer. Väljer du lösenord på nytt, även samma, blir det en ny kod.
+- **Lösenordshanterare**: använder du en sådan låter Android den fylla i och spara lösenordet för säkerhetskopior.
 
 Versioner till och med 0.8.0 kunde också exportera träningsdata (foton av markerade tavlor och
 kronografens display) till en fil som du själv valde att skapa. Det är borta från version 0.9.0.
@@ -242,12 +276,13 @@ PDF-rapporten kan köpas i appen. Köpet går via Google Play: Google sköter be
 egna villkor och sin integritetspolicy, och appen ser aldrig dina kort- eller kontouppgifter. Appen
 frågar Google Play vilka produkter ditt Google-konto äger, så att ett köp följer med till en ny
 telefon. Google ger utvecklaren de orderuppgifter som alla säljare på Google Play får, och
-utvecklaren använder dem bara till bokföring, återbetalningar och support.
+utvecklaren använder dem bara till bokföring, återbetalningar och support. De sparas så länge bokföringslagen kräver.
 
 ## 9. Säkerhetskopiering i Android
 
 Appen har valt bort Androids automatiska säkerhetskopiering, så dina uppgifter kopieras inte till
-säkerhetskopian i ditt Google-konto. Den enda säkerhetskopian är den du gör i appen:
+säkerhetskopian i ditt Google-konto. Vissa telefoner kan ändå föra över appens data när du flyttar direkt till en ny
+telefon. Den säkerhetskopia du ska lita på är den du gör i appen:
 Inställningar → Säkerhetskopia. Gör en innan du återställer eller byter telefon eller avinstallerar
 appen.
 
@@ -257,9 +292,11 @@ RangeBook är ett verktyg för vuxna sportskyttar och riktar sig inte till barn.
 
 ## 11. Dina rättigheter
 
-Utvecklaren har ingen kopia av dina uppgifter, utöver orderuppgifterna för ett köp (avsnitt 8), så
-det finns lite för oss att lämna ut, rätta eller radera. Du har den enda kopian: radera tester och poster i registren i appen, eller avinstallera
-appen för att ta bort allt. Säkerhetskopian ger dig allt i en flyttbar form. Om du finns inom EU
+Utvecklaren har ingen kopia av uppgifterna i appen. Det utvecklaren kan ha är orderuppgifterna för ett köp (avsnitt 8),
+och din e-post om du har skrivit till oss (avsnitt 2), så
+det finns lite för oss att lämna ut, rätta eller radera. Dina uppgifter finns bara där du själv har lagt dem: radera tester och poster i registren i appen, eller avinstallera
+appen för att ta bort allt på telefonen. Säkerhetskopior och rapporter du har sparat på andra ställen raderar du själv där. Säkerhetskopian ger dig tester, foton, register och
+inställningar i en fil som RangeBook kan läsa på en annan telefon. Om du finns inom EU
 eller EES och anser att utvecklaren ändå behandlar uppgifter om dig, kontakta oss.
 
 ## 12. Ändringar i policyn
