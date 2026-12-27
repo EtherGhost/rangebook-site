@@ -88,14 +88,14 @@ anywhere. ML Kit would normally also report statistics about its own use to Goog
 [Google's ML Kit data disclosure](https://developers.google.com/ml-kit/android-data-disclosure));
 RangeBook removes the part of ML Kit that uploads them, so they are discarded on the device.
 
-Barcodes on a box and the QR code of a recovery code (section 7) are read by code built into the app, on your device.
+Barcodes on a box, the QR code of a recovery code and the one for connecting another device (section 7) are read by code built into the app, on your device.
 Nothing of them is sent anywhere.
 
 ## 6. Camera and location
 
 - **Camera** (`CAMERA`): asked for the first time you photograph a target or a chronograph, scan a
-  box, scan a recovery code for a backup, or aim the phone for a direction of fire (nothing is photographed then). The
-  photo of a recovery code is always taken with the app's own camera, is only read, and is then deleted. Photos of targets are saved in the app's private storage. For other photos you can choose your
+  box, scan a recovery code or the code for connecting another device, or aim the phone for a direction of fire (nothing is photographed then). The
+  photo of such a code is always taken with the app's own camera, is only read, and is then deleted. Photos of targets are saved in the app's private storage. For other photos you can choose your
   phone's own camera app in Settings.
 - **Location** (`ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`): asked for only when you press
   "Get my position" on a place, get the weather for a test where no place with coordinates is chosen, or
@@ -124,6 +124,9 @@ Nothing of them is sent anywhere.
 - **Sync** (experimental, from version 0.13.0): keeps your own devices alike through the server you have connected, and only when you press Sync. Your tests,
   photos, registers and settings, and the name of each device's model, are encrypted on the device before they are sent. Whoever runs the server can see how many devices and
   photos there are, the files' sizes and when you sync. A change or deletion you sync reaches your other devices when they sync.
+- **Connecting another device** (from version 0.14.0): the app can show a QR code for your next device. It holds the server's address, the key the sync files are
+  encrypted with and, unless you use a Nextcloud login, the user name and password for the server. Anyone who photographs it can get at what you sync. It is shown after
+  your phone's lock, for one minute, and the app blocks pictures of the screen meanwhile. Nothing is sent when it is shown.
 - **Password manager**: if you use one, Android lets it fill in and save the backup password.
 
 Versions up to 0.8.0 could also export training data (photos of marked targets and chronograph
@@ -256,14 +259,14 @@ Kit också statistik om sin egen användning till Google (se
 [Googles redovisning för ML Kit](https://developers.google.com/ml-kit/android-data-disclosure)).
 RangeBook tar bort den del av ML Kit som laddar upp statistiken, så den kastas på telefonen.
 
-Streckkoder på en ask och QR-koden på en återställningskod (avsnitt 7) läses av kod som är inbyggd i appen, på telefonen.
+Streckkoder på en ask, QR-koden på en återställningskod och den för att ansluta en enhet till (avsnitt 7) läses av kod som är inbyggd i appen, på telefonen.
 Inget av dem skickas någonstans.
 
 ## 6. Kamera och plats
 
 - **Kamera** (`CAMERA`): frågas första gången du fotar en tavla eller en kronograf, läser av en
-  ask, skannar en återställningskod för en säkerhetskopia eller siktar in en skjutriktning med telefonen (då tas inget
-  foto). Fotot av en återställningskod tas alltid med appens egen kamera, läses bara av och raderas sedan. Foton av tavlor sparas i appens privata utrymme. För andra foton kan du välja
+  ask, skannar en återställningskod eller koden för att ansluta en enhet till, eller siktar in en skjutriktning med telefonen (då tas inget
+  foto). Fotot av en sådan kod tas alltid med appens egen kamera, läses bara av och raderas sedan. Foton av tavlor sparas i appens privata utrymme. För andra foton kan du välja
   telefonens egen kameraapp i Inställningar.
 - **Plats** (`ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`): frågas bara när du trycker på
   "Hämta min position" för en plats, hämtar väder till ett test utan en vald plats med koordinater, eller
@@ -292,6 +295,9 @@ Inget av dem skickas någonstans.
 - **Synk** (experimentell, från version 0.13.0): håller dina egna enheter lika via servern du har anslutit, och bara när du trycker på Synka. Dina tester, foton,
   register och inställningar, och namnet på varje enhets modell, krypteras på enheten innan de skickas. Den som driver servern kan se hur många enheter och foton det
   finns, filernas storlek och när du synkar. En ändring eller radering som du synkar når dina andra enheter när de synkar.
+- **Ansluta en enhet till** (från version 0.14.0): appen kan visa en QR-kod för din nästa enhet. Den innehåller serverns adress, nyckeln som synkfilerna är krypterade
+  med och, om du inte använder inloggning i Nextcloud, användarnamnet och lösenordet till servern. Den som fotar den kommer åt det du synkar. Den visas efter telefonens
+  skärmlås, i en minut, och under tiden spärrar appen bilder av skärmen. Inget skickas när den visas.
 - **Lösenordshanterare**: använder du en sådan låter Android den fylla i och spara lösenordet för säkerhetskopior.
 
 Versioner till och med 0.8.0 kunde också exportera träningsdata (foton av markerade tavlor och
