@@ -95,8 +95,8 @@ holds about your server is used only to connect to that server.
 ## 6. Camera and location
 
 - **Camera** (`CAMERA`): asked for the first time you photograph a target or a chronograph, scan a
-  box, scan a recovery code or the code for connecting another device, or aim the phone for a direction of fire (nothing is photographed then). The
-  photo of such a code is always taken with the app's own camera, is only read, and is then deleted. Photos of targets are saved in the app's private storage. For other photos you can choose your
+  box, scan a recovery code or the code for connecting another device, or aim the phone for a direction of fire (nothing is photographed then). Such a
+  QR code is read straight from the camera's picture in the app, and no photo of it is taken or saved (versions 0.12.0 to 0.14.0 took a photo, read it and deleted it). Photos of targets are saved in the app's private storage. For other photos you can choose your
   phone's own camera app in Settings.
 - **Location** (`ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`): asked for only when you press
   "Get my position" on a place, get the weather for a test where no place with coordinates is chosen, or
@@ -270,7 +270,7 @@ den servern.
 
 - **Kamera** (`CAMERA`): frågas första gången du fotar en tavla eller en kronograf, läser av en
   ask, skannar en återställningskod eller koden för att ansluta en enhet till, eller siktar in en skjutriktning med telefonen (då tas inget
-  foto). Fotot av en sådan kod tas alltid med appens egen kamera, läses bara av och raderas sedan. Foton av tavlor sparas i appens privata utrymme. För andra foton kan du välja
+  foto). En sådan kod läses direkt ur kamerans bild i appen, och inget foto av den tas eller sparas (version 0.12.0 till 0.14.0 tog ett foto, läste av det och raderade det). Foton av tavlor sparas i appens privata utrymme. För andra foton kan du välja
   telefonens egen kameraapp i Inställningar.
 - **Plats** (`ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`): frågas bara när du trycker på
   "Hämta min position" för en plats, hämtar väder till ett test utan en vald plats med koordinater, eller
