@@ -113,11 +113,13 @@ Nothing of them is sent anywhere.
   for you. If you keep the file with a cloud service or on a server, whoever runs it can still see your account, your IP address, and the files' names, sizes, number
   and times. No encryption is guaranteed to be safe for ever, and a password that is easy to guess protects poorly.
   Backups made with earlier versions are not encrypted.
-- **Recovery code**: opens, without the password, the backups saved with the password it was made from. Anyone who has
-  both the code and such a backup can read it. If you choose to print the code, or save it as a PDF, it goes to the
-  printer or place you pick. Choosing a password again, even the same one, makes a new code.
+- **Recovery code**: opens, without the password, the backups saved with the password it was made from, and the sync files if sync was begun
+  with that password. Anyone who has both the code and such files can read them. If you choose to print the code, or save it as a PDF, it goes to the
+  printer or place you pick. Choosing a password again, even the same one, makes a new code. Sync between several
+  devices keeps the password it began with: the old password and code still open the sync files. To change that, disconnect every device, delete the
+  folder sync on the server, and sync again.
 - **Your own server**: logging in to Nextcloud happens in your web browser; the app gets a password of its own and never sees yours. That password can
-  reach every file in the account, though the app only uses the folder RangeBook. A shared link reaches that folder only. Disconnecting removes the
+  reach the whole account (files and more, such as calendar and contacts), though the app only uses the folder RangeBook. A shared link reaches that folder only. Disconnecting removes the
   app's password at Nextcloud when the server can be reached.
 - **Sync** (experimental, from version 0.13.0): keeps your own devices alike through the server you have connected, and only when you press Sync. Your tests,
   photos, registers and settings, and the name of each device's model, are encrypted on the device before they are sent. Whoever runs the server can see how many devices and
@@ -152,8 +154,8 @@ RangeBook is a tool for adult sport shooters. It is not directed at children.
 The developer holds no copy of the data in the app. What the developer may have is the order details of a purchase
 (section 8), and your e-mail if you have written to us (section 2), so there is little for us to disclose, correct or erase.
 Your data is only where you have put it: delete tests and register entries in the app, or uninstall the app to remove
-everything on the phone. Backups, sync files and reports you have saved elsewhere are yours to delete there. Uninstalling does not remove files on a server, or the app's
-password at Nextcloud: disconnect first, or remove it in Nextcloud under Security. The backup gives you your tests, photos, registers and
+everything on the phone. Backups, sync files and reports you have saved elsewhere are yours to delete there. Neither uninstalling nor disconnecting removes
+files on a server: delete them there. Uninstalling also leaves the app's password at Nextcloud: disconnect first, or remove it in Nextcloud under Security. The backup gives you your tests, photos, registers and
 settings in one file, which RangeBook can read on another phone. If you are in the EU or EEA and
 believe the developer does process data about you, contact us.
 
@@ -279,11 +281,13 @@ Inget av dem skickas någonstans.
   lösenordet eller filen och kan inte öppna den åt dig. Lägger du filen i en molntjänst eller på en server kan den som
   driver tjänsten ändå se ditt konto, din IP-adress och filernas namn, storlek, antal och tider. Ingen kryptering är garanterat säker för all framtid, och ett
   lösenord som är lätt att gissa skyddar dåligt. Säkerhetskopior från tidigare versioner är inte krypterade.
-- **Återställningskod**: öppnar, utan lösenordet, de säkerhetskopior som sparats med det lösenord den gjordes av. Den som
-  har både koden och en sådan kopia kan läsa den. Väljer du att skriva ut koden, eller spara den som PDF, går den till
-  den skrivare eller plats du väljer. Väljer du lösenord på nytt, även samma, blir det en ny kod.
-- **Egen server**: inloggning i Nextcloud sker i din webbläsare; appen får ett eget lösenord och ser aldrig ditt. Det lösenordet når alla filer i
-  kontot, men appen använder bara mappen RangeBook. En delad länk når bara den mappen. När du kopplar från tas appens lösenord bort hos
+- **Återställningskod**: öppnar, utan lösenordet, de säkerhetskopior som sparats med det lösenord den gjordes av, och synkfilerna om synken
+  påbörjades med det lösenordet. Den som har både koden och sådana filer kan läsa dem. Väljer du att skriva ut koden, eller spara den som PDF, går den till
+  den skrivare eller plats du väljer. Väljer du lösenord på nytt, även samma, blir det en ny kod. Synk mellan
+  flera enheter behåller lösenordet den började med: det gamla lösenordet och den gamla koden öppnar fortfarande synkfilerna. Vill du ändra det,
+  koppla från alla enheter, ta bort mappen sync på servern och synka igen.
+- **Egen server**: inloggning i Nextcloud sker i din webbläsare; appen får ett eget lösenord och ser aldrig ditt. Det lösenordet når hela
+  kontot (filer och annat, till exempel kalender och kontakter), men appen använder bara mappen RangeBook. En delad länk når bara den mappen. När du kopplar från tas appens lösenord bort hos
   Nextcloud, om servern går att nå.
 - **Synk** (experimentell, från version 0.13.0): håller dina egna enheter lika via servern du har anslutit, och bara när du trycker på Synka. Dina tester, foton,
   register och inställningar, och namnet på varje enhets modell, krypteras på enheten innan de skickas. Den som driver servern kan se hur många enheter och foton det
@@ -321,7 +325,8 @@ Utvecklaren har ingen kopia av uppgifterna i appen. Det utvecklaren kan ha är o
 och din e-post om du har skrivit till oss (avsnitt 2), så
 det finns lite för oss att lämna ut, rätta eller radera. Dina uppgifter finns bara där du själv har lagt dem: radera tester och poster i registren i appen, eller avinstallera
 appen för att ta bort allt på telefonen. Säkerhetskopior, synkfiler och rapporter du har sparat på andra ställen raderar du själv där.
-Avinstallation tar inte bort filer på en server eller appens lösenord hos Nextcloud: koppla från först, eller ta bort det i Nextcloud under Säkerhet. Säkerhetskopian ger dig tester, foton, register och
+Varken avinstallation eller frånkoppling tar bort filer på en server: radera dem där. Avinstallation lämnar också appens lösenord kvar hos
+Nextcloud: koppla från först, eller ta bort det i Nextcloud under Säkerhet. Säkerhetskopian ger dig tester, foton, register och
 inställningar i en fil som RangeBook kan läsa på en annan telefon. Om du finns inom EU
 eller EES och anser att utvecklaren ändå behandlar uppgifter om dig, kontakta oss.
 
