@@ -89,7 +89,8 @@ anywhere. ML Kit would normally also report statistics about its own use to Goog
 RangeBook removes the part of ML Kit that uploads them, so they are discarded on the device.
 
 Barcodes on a box, the QR code of a recovery code and the one for connecting another device (section 7) are read by code built into the app, on your device.
-Nothing of them is sent anywhere.
+The pictures of them are not sent anywhere. What the code for connecting
+holds about your server is used only to connect to that server.
 
 ## 6. Camera and location
 
@@ -125,8 +126,10 @@ Nothing of them is sent anywhere.
   photos, registers and settings, and the name of each device's model, are encrypted on the device before they are sent. Whoever runs the server can see how many devices and
   photos there are, the files' sizes and when you sync. A change or deletion you sync reaches your other devices when they sync.
 - **Connecting another device** (from version 0.14.0): the app can show a QR code for your next device. It holds the server's address, the key the sync files are
-  encrypted with and, unless you use a Nextcloud login, the user name and password for the server. Anyone who photographs it can get at what you sync. It is shown after
-  your phone's lock, for one minute, and the app blocks pictures of the screen meanwhile. Nothing is sent when it is shown.
+  encrypted with and, unless you logged in to Nextcloud in the browser, the user name and password, or link password, for the server. The key can also open
+  backups saved with the same backup password. Anyone who photographs the code gets the key, and with a password in it can get into the server as you. If your phone
+  has a screen lock, it is asked for first; without one the code is shown straight away. It is shown for one minute at most, and the app blocks screenshots
+  meanwhile. Nothing is sent when it is shown.
 - **Password manager**: if you use one, Android lets it fill in and save the backup password.
 
 Versions up to 0.8.0 could also export training data (photos of marked targets and chronograph
@@ -260,7 +263,8 @@ Kit också statistik om sin egen användning till Google (se
 RangeBook tar bort den del av ML Kit som laddar upp statistiken, så den kastas på telefonen.
 
 Streckkoder på en ask, QR-koden på en återställningskod och den för att ansluta en enhet till (avsnitt 7) läses av kod som är inbyggd i appen, på telefonen.
-Inget av dem skickas någonstans.
+Bilderna av dem skickas inte någonstans. Det som koden för att ansluta innehåller om din server används bara för att ansluta till
+den servern.
 
 ## 6. Kamera och plats
 
@@ -296,8 +300,9 @@ Inget av dem skickas någonstans.
   register och inställningar, och namnet på varje enhets modell, krypteras på enheten innan de skickas. Den som driver servern kan se hur många enheter och foton det
   finns, filernas storlek och när du synkar. En ändring eller radering som du synkar når dina andra enheter när de synkar.
 - **Ansluta en enhet till** (från version 0.14.0): appen kan visa en QR-kod för din nästa enhet. Den innehåller serverns adress, nyckeln som synkfilerna är krypterade
-  med och, om du inte använder inloggning i Nextcloud, användarnamnet och lösenordet till servern. Den som fotar den kommer åt det du synkar. Den visas efter telefonens
-  skärmlås, i en minut, och under tiden spärrar appen bilder av skärmen. Inget skickas när den visas.
+  med och, om du inte har loggat in på Nextcloud i webbläsaren, användarnamnet och lösenordet, eller länkens lösenord, till servern. Nyckeln kan även öppna
+  säkerhetskopior som sparats med samma lösenord. Den som fotar koden får nyckeln, och finns ett lösenord i den kan hen komma in på servern som du. Har telefonen
+  skärmlås frågas det först efter; utan lås visas koden direkt. Den visas i högst en minut, och under tiden spärrar appen skärmbilder. Inget skickas när den visas.
 - **Lösenordshanterare**: använder du en sådan låter Android den fylla i och spara lösenordet för säkerhetskopior.
 
 Versioner till och med 0.8.0 kunde också exportera träningsdata (foton av markerade tavlor och
