@@ -32,6 +32,11 @@ described in section 8.
 If you write to rangebookapp@gmail.com, the developer receives your address and what you send. It is used only to answer
 you and to fix the problem, and is deleted when you ask.
 
+**How to check it yourself:** the app works in flight mode with Wi-Fi off, apart from the things in section 4 that need a network.
+Android's settings show how much data the app has used. To see which servers it contacts, use a tool that lists an app's
+connections on the phone, such as PCAPdroid: expect only those in section 4, your own server if you have connected one, and
+those that Google Play uses. None of them is the developer's.
+
 ## 3. What the app stores on your device
 
 In the app's own private storage (copies go elsewhere only as described in section 7):
@@ -205,6 +210,11 @@ ett köp, som beskrivs i avsnitt 8.
 
 Skriver du till rangebookapp@gmail.com får utvecklaren din adress och det du skickar. Det används bara för att svara dig
 och rätta felet, och raderas när du ber om det.
+
+**Så kan du kontrollera det själv:** appen fungerar i flygplansläge med wifi avstängt, förutom det i avsnitt 4 som behöver ett nät.
+I Androids inställningar syns hur mycket data appen har använt. Vill du se vilka servrar den kontaktar kan du använda ett
+verktyg som visar en apps anslutningar på telefonen, till exempel PCAPdroid. Där ska bara de i avsnitt 4 synas, din egen server
+om du har anslutit en, och de som Google Play använder. Ingen av dem är utvecklarens.
 
 ## 3. Vad appen sparar på telefonen
 
